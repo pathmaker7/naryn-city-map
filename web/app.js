@@ -115,6 +115,10 @@ const centre = (g) => {
     : g.type === 'MultiLineString' ? g.coordinates.flat() : g.type === 'Polygon' ? g.coordinates[0] : g.coordinates.flat(2);
   return c[Math.floor(c.length / 2)];
 };
+// OSM website tags are free text: link only http(s), never javascript: or data: URLs.
+const webUrl = (s) => {
+  try { const u = new URL(s); return ['http:', 'https:'].includes(u.protocol) ? u.href : null; } catch { return null; }
+};
 const address = (p) => [p['addr:street'], p['addr:housenumber']].filter(Boolean).join(' ');
 const link = (href, text, cls = 'btn') => el('a', { href, textContent: text, className: cls, target: '_blank', rel: 'noopener' });
 
@@ -194,7 +198,7 @@ function open(f, kind = 'place') {
   map.setFilter('pick', ['==', ['get', 'osm_id'], kind === 'place' ? p.osm_id : '']);
   const rows = [
     ['Address', address(p)], ['Hours', p.opening_hours], ['Phone', p.phone || p['contact:phone']],
-    ['Website', p.website && el('a', { href: p.website, textContent: p.website, target: '_blank', rel: 'noopener' })],
+    ['Website', p.website && (webUrl(p.website) ? el('a', { href: webUrl(p.website), textContent: p.website, target: '_blank', rel: 'noopener' }) : p.website)],
     ['Cuisine', p.cuisine && human(p.cuisine)], ['Kyrgyz', p['name:ky']], ['Russian', p['name:ru']], ['English', p['name:en']],
     ['Road type', kind === 'street' && human(p.highway)], ['OSM object', p.osm_id && link(viewUrl(p.osm_id), p.osm_id, '')],
     ['Last edit', p.osm_timestamp && String(p.osm_timestamp).slice(0, 10)],
