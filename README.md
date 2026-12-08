@@ -1,6 +1,6 @@
 # naryn-city-map
 
-**Live map:** https://naryn-city-map.vercel.app · **Benchmark vs 2GIS and Yandex:** https://naryn-city-map.vercel.app/benchmark.html
+**Live map (updated every night):** https://pathmaker7.github.io/naryn-city-map/ · **Benchmark vs 2GIS and Yandex:** https://pathmaker7.github.io/naryn-city-map/benchmark.html
 
 An offline, open map of Naryn City, Kyrgyzstan, built from OpenStreetMap data, plus
 downloadable data files and an audit of what that data does and does not establish.
