@@ -182,7 +182,7 @@ def test_web_has_no_remote_runtime_urls():
     # links that a person opens in a new tab); the browser test proves nothing is fetched.
     for url in re.findall(r"https?://[^\s'\"<>)`$]+", src):
         assert url.startswith(("https://www.openstreetmap.org/", "https://maplibre.org/",
-                               "https://2gis.kg/naryn", "https://yandex.ru/maps/")), url
+                               "https://2gis.kg/naryn", "https://yandex.ru/maps/", "https://www.mapillary.com/app/")), url
 
 
 def test_every_label_character_has_a_local_glyph_range():

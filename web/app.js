@@ -106,9 +106,12 @@ const el = (tag, props = {}, ...kids) => {
 const body = $('body');
 const human = (s) => String(s ?? '').replaceAll('_', ' ');
 const osmType = (id) => ({ n: 'node', w: 'way', r: 'relation' })[id?.[0]];
-const editUrl = (id) => `https://www.openstreetmap.org/edit?${osmType(id)}=${id.slice(1)}`;
+// photo_overlay=mapillary opens the OSM editor (iD) with Mapillary street photos switched on.
+const editUrl = (id) => `https://www.openstreetmap.org/edit?${osmType(id)}=${id.slice(1)}#photo_overlay=mapillary`;
 const viewUrl = (id) => `https://www.openstreetmap.org/${osmType(id)}/${id.slice(1)}`;
-const addUrl = ([lon, lat]) => `https://www.openstreetmap.org/edit#map=19/${lat.toFixed(6)}/${lon.toFixed(6)}`;
+const addUrl = ([lon, lat]) => `https://www.openstreetmap.org/edit#map=19/${lat.toFixed(6)}/${lon.toFixed(6)}&photo_overlay=mapillary`;
+// Mapillary is only linked, never loaded: its API needs a key and runtime calls are out of scope.
+const photosUrl = ([lon, lat]) => `https://www.mapillary.com/app/?lat=${lat.toFixed(6)}&lng=${lon.toFixed(6)}&z=17`;
 const noteUrl = ([lon, lat]) => `https://www.openstreetmap.org/note/new#map=19/${lat.toFixed(6)}/${lon.toFixed(6)}`;
 const centre = (g) => {
   const c = g.type === 'Point' ? [g.coordinates] : g.type === 'LineString' ? g.coordinates
@@ -212,6 +215,7 @@ function open(f, kind = 'place') {
     el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', {}, v)])),
     p.osm_id ? link(editUrl(p.osm_id), 'Fix this in OpenStreetMap', 'btn primary') : null,
     link(noteUrl(at), 'Report a problem (OSM note)'),
+    link(photosUrl(at), 'Street photos here (Mapillary)'),
     el('div', { className: 'hint', style: 'padding:8px 0 0', textContent: 'Fix only what you have seen on the street. Never copy from 2GIS, Yandex or Google.' })));
 }
 
@@ -246,6 +250,10 @@ function showImprove() {
         toggle('t-field', 'Show field plan')),
       el('li', {}, el('b', { textContent: 'Fix on the street ' }), 'with free phone apps and a free OpenStreetMap account (',
         link('https://www.openstreetmap.org/user/new', 'create account', ''), '): Every Door for shops and house numbers, StreetComplete for quick questions.'),
+      el('li', {}, el('b', { textContent: 'Map from street photos at home. ' }),
+        'Film streets once with the free Mapillary phone app (walking or from a car). After upload, open any "Fix" or "Add" link: '
+        + 'the OSM editor starts with Mapillary photos on, so you can read signs and house numbers at home. '
+        + 'Mapillary terms (section 13) allow this for OpenStreetMap.'),
       el('li', {}, el('b', { textContent: 'Fix from a computer ' }), 'only what you already saw: click a place on the map for "Fix this", or click an empty spot for "Add a missing place here".'),
       el('li', {}, el('b', { textContent: 'Check warnings. ' }), toggle('t-review', 'Automated warnings (unreviewed)'),
         toggle('t-cand', 'Possible buildings missing from OSM (machine learning, unverified)')),
@@ -291,6 +299,7 @@ map.on('click', (e) => {
     p.osm_id ? link(editUrl(p.osm_id), 'Fix this object in OpenStreetMap', 'btn primary') : null,
     link(addUrl(at), 'Add a missing place here', p.osm_id ? 'btn' : 'btn primary'),
     link(noteUrl(at), 'Leave a note for local mappers'),
+    link(photosUrl(at), 'Street photos here (Mapillary)'),
     el('div', { className: 'hint', style: 'padding:8px 0 0', textContent: 'Enter only what you saw yourself.' })));
 });
 for (const id of ['pois', 'roads', 'review', 'candidates', 'field-roads']) {

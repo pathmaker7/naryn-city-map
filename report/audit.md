@@ -85,7 +85,7 @@ Graph: drivable = motor classes + service, edges between consecutive OSM node id
 
 ## Machine learning building candidates
 
-- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-08T10:58:27Z)
+- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-08T11:08:46Z)
 - ML footprints intersecting city: 11339
 - ML footprints touching no OSM building (candidates): 2102
 - OSM buildings in city touching no ML footprint: 5227

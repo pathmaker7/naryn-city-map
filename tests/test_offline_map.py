@@ -86,7 +86,7 @@ def test_map_renders_with_network_blocked(server):
 
         # Improve mode: steps, field plan, warnings, "add here" on an empty click.
         page.click("#tab-improve")
-        assert page.locator(".steps li").count() == 6
+        assert page.locator(".steps li").count() == 7
         page.check("#t-field")
         page.evaluate("window.__map.jumpTo({zoom: 14})")
         page.wait_for_function("window.__map.loaded() && window.__map.areTilesLoaded()", timeout=60000)
@@ -96,6 +96,8 @@ def test_map_renders_with_network_blocked(server):
         assert page.evaluate("window.__map.getLayoutProperty('review', 'visibility')") == "visible"
         page.mouse.click(1100, 760)
         assert page.locator(".card a", has_text="Add a missing place here").count() == 1
+        assert "photo_overlay=mapillary" in page.locator(".card a", has_text="Add a missing place here").get_attribute("href")
+        assert page.locator(".card a", has_text="Street photos here").get_attribute("href").startswith("https://www.mapillary.com/app/?lat=")
         page.click("#tab-map")
         assert page.evaluate("window.__map.getLayoutProperty('review', 'visibility')") == "none"
         page.screenshot(path=str(ROOT / "report/screenshot.png"))

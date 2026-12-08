@@ -42,6 +42,29 @@ comes from the street.
 7. **Re-score** with a NEW sample later (change `SEED` in `scripts/benchmark.py`),
    since the old 60 items are the ones you just fixed and would flatter the score.
 
+## Street photos: Mapillary (map from home after one walk or drive)
+
+Mapillary is a free street photo service (owned by Meta). Film streets once with its
+phone app, upload, then read street signs, house numbers and shop signs at home in
+the OSM editor, where the "Fix" and "Add" links of this map open with the Mapillary
+photo layer switched on (`photo_overlay=mapillary`, documented in iD's API.md).
+
+Allowed, in Mapillary's own terms, section 13 (https://www.mapillary.com/terms):
+"we permit you and others to use the Mapillary Services, and all Content included
+therein, to develop, edit and contribute content to OpenStreetMap". The OSM wiki adds:
+"The images on Mapillary can be used under Creative Commons Attribution-ShareAlike 4.0
+International License (CC-BY-SA). There is special permission to derive data from the
+photos for contributing to OpenStreetMap." (https://wiki.openstreetmap.org/wiki/Mapillary)
+
+So the path is always: photo, then edit OpenStreetMap, then this map rebuilds from OSM.
+Do not copy anything from the photos straight into this project's files.
+
+This map only LINKS to Mapillary ("Street photos here"). It does not load Mapillary
+photos itself: the Mapillary API needs an access token (a request without one answered
+HTTP 500 on 2026-12-08), and the project uses no keys and no runtime calls to outside
+services. For the same reason, how much of Naryn Mapillary already covers is not
+verified here; open the link to see.
+
 ## Order of work for the highest score per hour
 
 The benchmark scores (a) whether what our map shows matches (street, place, address
