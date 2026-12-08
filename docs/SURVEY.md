@@ -42,6 +42,29 @@ comes from the street.
 7. **Re-score** with a NEW sample later (change `SEED` in `scripts/benchmark.py`),
    since the old 60 items are the ones you just fixed and would flatter the score.
 
+## Order of work for the highest score per hour
+
+The benchmark scores (a) whether what our map shows matches (street, place, address
+cards) and (b) how many places it shows next to them (area cards). So:
+
+1. **Fix every card you scored different or missing** (survey tasks CSV). Each one
+   raises the score directly.
+2. **Places walk** (raises the area cards): sort `report/field_plan.csv` by
+   `unnamed_places` and walk the top cells with **Every Door**, adding every shop,
+   cafe, pharmacy and office sign you pass. Main streets first (Ленин көчөсү, the bazaar).
+3. **Street names**: `report/field_roads.csv`, longest first. 68 of 283 unnamed
+   segments carry a hint from OSM itself (a straight continuation of a named road,
+   or the addr:street of buildings next to it). A hint tells you which sign to look
+   for; enter the name only after you have read the sign.
+4. **House numbers**: the map layer "Field plan" (#1 = most gaps) and
+   `report/field_plan.csv` rank 300 m cells. 11,275 buildings of 50 m2 or more have
+   no address in OSM, so this is the long tail: Every Door shows them on the walk.
+
+Not reachable from a desk under any access: every step above needs someone on the
+street. A legitimate shortcut for names and numbers is an official street and
+address register from the Naryn city office (мэрия) released under an open licence
+or with written permission for OSM use; ask for that, do not take it from a website.
+
 ## Where the gap is biggest (from the audit of 2026-12-07 data)
 
 - House numbers: 296 objects with `addr:housenumber` vs 15,859 buildings.

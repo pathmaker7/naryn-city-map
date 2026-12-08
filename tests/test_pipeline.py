@@ -202,3 +202,25 @@ def test_benchmark_sample_is_traceable_and_complete():
         assert i["osm_id"] is None if i["category"] == "area_count" else OSM_ID.match(i["osm_id"])
         assert 75.8 < i["lon"] < 76.2 and 41.3 < i["lat"] < 41.6
     assert len({i["ours"] for i in b["items"] if i["category"] == "street_name"}) == 20  # distinct streets
+
+
+def test_field_plan_uses_only_osm_names_and_adds_up():
+    roads = gpd.read_file(ROOT / "data/export/naryn.gpkg", layer="roads")
+    bld = gpd.read_file(ROOT / "data/export/naryn.gpkg", layer="buildings")
+    osm_names = set(roads["name"].dropna()) | set(bld["addr:street"].dropna())
+    fr = json.loads(_need(ROOT / "web/data/field_roads.geojson").read_text())["features"]
+    for f in fr:
+        p = f["properties"]
+        assert OSM_ID.match(p["osm_id"])
+        for quoted in re.findall(r"'([^']+)'", p["hint"]):
+            assert quoted in osm_names, quoted  # a hint never comes from outside OSM
+    names = roads.set_index("osm_id")["name"]
+    assert names.loc[[f["properties"]["osm_id"] for f in fr]].isna().all()  # only unnamed roads are tasks
+    cells = json.loads(_need(ROOT / "web/data/field_cells.geojson").read_text())["features"]
+    ranks = [c["properties"]["rank"] for c in cells]
+    assert ranks == list(range(1, len(cells) + 1))
+    tasks = [c["properties"]["tasks"] for c in cells]
+    assert tasks == sorted(tasks, reverse=True)
+    for c in cells:
+        p = c["properties"]
+        assert p["tasks"] == p["unnamed_roads"] + p["unnamed_places"] + p["buildings_no_address"]

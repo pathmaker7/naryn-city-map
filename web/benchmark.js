@@ -33,6 +33,7 @@ function card(it) {
   box.append(
     el('div', { className: 'cat' }, `${LABEL[it.category]} · ${it.id}${it.osm_id ? ` · ${it.osm_id}` : ''}`),
     el('div', { className: 'ours' }, it.category === 'area_count' ? `Our map shows ${it.ours} place(s)` : it.ours),
+    ...(it.also ? [el('div', { className: 'cat' }, `also: ${it.also}`)] : []),
     el('div', { className: 'links' }, ...links(it).map(([t, u]) =>
       el('a', { href: u, textContent: t, target: u.startsWith('index') ? '_self' : '_blank', rel: 'noopener' }))),
   );

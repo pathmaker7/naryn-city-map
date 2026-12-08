@@ -19,6 +19,12 @@ N = {"street_name": 20, "place": 15, "address": 15, "area_count": 10}
 AREA_RADIUS_M = 50
 
 
+def variants(r):
+    """Other-language names, so a Kyrgyz vs Russian spelling is not scored as different."""
+    return " / ".join(f"{k[5:]}: {r[k]}" for k in ("name:ky", "name:ru", "name:en")
+                      if isinstance(r.get(k), str) and r[k] != r["name"])
+
+
 def main():
     gpkg = build.EXPORT / "naryn.gpkg"
     roads = gpd.read_file(gpkg, layer="roads")
@@ -36,11 +42,12 @@ def main():
                   & ~roads.highway.isin(["footway", "path", "steps", "track", "service"])]
     by_name = motor.groupby("name").first().reset_index()  # one segment per street name
     for _, r in by_name.sample(min(N["street_name"], len(by_name)), random_state=SEED).iterrows():
-        add("street_name", r.osm_id, r["name"], r.geometry.interpolate(0.5, normalized=True))
+        add("street_name", r.osm_id, r["name"], r.geometry.interpolate(0.5, normalized=True),
+            also=variants(r))
 
     named = pois[pois.in_city & pois["name"].notna()]
     for _, r in named.sample(min(N["place"], len(named)), random_state=SEED).iterrows():
-        add("place", r.osm_id, f"{r['name']} ({r.category}={r.kind})", r.geometry)
+        add("place", r.osm_id, f"{r['name']} ({r.category}={r.kind})", r.geometry, also=variants(r))
 
     a = addrs[addrs.in_city & addrs["addr:street"].notna()]
     for _, r in a.sample(min(N["address"], len(a)), random_state=SEED).iterrows():

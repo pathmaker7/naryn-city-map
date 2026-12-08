@@ -69,6 +69,11 @@ def test_map_renders_with_network_blocked(server):
         page.fill("#q", name)
         assert page.locator("#results li").first.inner_text().startswith(name)
 
+        page.check("#t-field")
+        page.evaluate("window.__map.jumpTo({zoom: 14})")
+        page.wait_for_function("window.__map.loaded() && window.__map.areTilesLoaded()", timeout=60000)
+        assert n(["field-cells"]) > 0 and n(["field-rank"]) > 0
+        page.uncheck("#t-field")
         page.check("#t-review")
         assert page.evaluate("window.__map.getLayoutProperty('review', 'visibility')") == "visible"
         page.screenshot(path=str(ROOT / "report/screenshot.png"))

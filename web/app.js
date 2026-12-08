@@ -2,7 +2,7 @@
 import * as maplibregl from './vendor/maplibre/maplibre-gl.mjs';
 
 const FONT = ['Klokantech Noto Sans Regular'];
-const LAYERS = ['boundary', 'roads', 'buildings', 'pois', 'addresses', 'review', 'candidates'];
+const LAYERS = ['boundary', 'roads', 'buildings', 'pois', 'addresses', 'review', 'candidates', 'field_cells', 'field_roads'];
 const get = (f) => fetch(`data/${f}`).then((r) => {
   if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
   return r.json();
@@ -45,10 +45,16 @@ const map = new maplibregl.Map({
         paint: { 'line-color': ['match', ['get', 'highway'], ['trunk', 'primary'], '#f7c873', ['secondary', 'tertiary'], '#fbe7a1', '#fff'], 'line-width': roadWidth } },
       { id: 'pois', type: 'circle', source: 'pois', minzoom: 14, paint: { 'circle-radius': 4, 'circle-color': '#2e86de', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } },
       { id: 'candidates', type: 'fill', source: 'candidates', layout: { visibility: 'none' }, paint: { 'fill-color': '#f39c12', 'fill-opacity': 0.6, 'fill-outline-color': '#b9770e' } },
+      { id: 'field-cells', type: 'fill', source: 'field_cells', layout: { visibility: 'none' },
+        paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'tasks'], 0, '#fff5eb', 80, '#fd8d3c', 170, '#a63603'], 'fill-opacity': 0.45, 'fill-outline-color': '#a63603' } },
+      { id: 'field-roads', type: 'line', source: 'field_roads', layout: { visibility: 'none' },
+        paint: { 'line-color': '#7b3294', 'line-width': 4, 'line-dasharray': [1, 1] } },
       { id: 'review', type: 'circle', source: 'review', layout: { visibility: 'none' }, paint: { 'circle-radius': 6, 'circle-color': '#d7191c', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } },
       { id: 'road-labels', type: 'symbol', source: 'roads', minzoom: 14,
         layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 11 },
         paint: { 'text-color': '#333', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } },
+      { id: 'field-rank', type: 'symbol', source: 'field_cells', layout: { visibility: 'none', 'text-field': ['concat', '#', ['to-string', ['get', 'rank']]], 'text-font': FONT, 'text-size': 12 },
+        paint: { 'text-color': '#7f2704', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } },
       { id: 'poi-labels', type: 'symbol', source: 'pois', minzoom: 16,
         layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
         paint: { 'text-color': '#1b4f72', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } },
@@ -72,7 +78,7 @@ function popupHtml(p) {
   const rows = Object.entries(p).filter(([, v]) => v !== null && v !== '' && v !== undefined);
   return `<table>${rows.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join('')}</table>`;
 }
-for (const id of ['review', 'candidates', 'pois', 'roads', 'roads-path', 'buildings']) {
+for (const id of ['field-roads', 'field-cells', 'review', 'candidates', 'pois', 'roads', 'roads-path', 'buildings']) {
   map.on('click', id, (e) => {
     const f = e.features[0];
     new maplibregl.Popup().setLngLat(e.lngLat).setHTML(popupHtml(f.properties)).addTo(map);
@@ -86,6 +92,7 @@ const toggle = (box, layer) => document.getElementById(box).addEventListener('ch
   map.setLayoutProperty(layer, 'visibility', e.target.checked ? 'visible' : 'none'));
 toggle('t-review', 'review');
 toggle('t-cand', 'candidates');
+for (const l of ['field-cells', 'field-roads', 'field-rank']) toggle('t-field', l);
 
 // Local search over names and addresses; no geocoder.
 const centre = (g) => {
