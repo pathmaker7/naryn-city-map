@@ -177,10 +177,12 @@ def test_review_layer_is_marked_unreviewed():
 
 
 def test_web_has_no_remote_runtime_urls():
-    src = (ROOT / "web/index.html").read_text() + (ROOT / "web/app.js").read_text()
-    # Only plain <a href> attribution links may point off-site; nothing is fetched from them.
-    for url in re.findall(r"https?://[^\s'\"<>)]+", src):
-        assert url.startswith(("https://www.openstreetmap.org/copyright", "https://maplibre.org/")), url
+    src = "".join((ROOT / "web" / f).read_text() for f in ("index.html", "app.js", "benchmark.html", "benchmark.js"))
+    # Only plain <a href> links may point off-site (attribution, and the benchmark's
+    # links that a person opens in a new tab); the browser test proves nothing is fetched.
+    for url in re.findall(r"https?://[^\s'\"<>)`$]+", src):
+        assert url.startswith(("https://www.openstreetmap.org/", "https://maplibre.org/",
+                               "https://2gis.kg/naryn", "https://yandex.ru/maps/")), url
 
 
 def test_every_label_character_has_a_local_glyph_range():
@@ -190,3 +192,13 @@ def test_every_label_character_has_a_local_glyph_range():
             for ch in f["properties"].get("name") or "":
                 start = ord(ch) // 256 * 256
                 assert (glyphs / f"{start}-{start + 255}.pbf").exists(), (ch, hex(ord(ch)), layer)
+
+
+def test_benchmark_sample_is_traceable_and_complete():
+    b = json.loads(_need(ROOT / "web/data/benchmark.json").read_text())
+    cats = [i["category"] for i in b["items"]]
+    assert {c: cats.count(c) for c in set(cats)} == {"street_name": 20, "place": 15, "address": 15, "area_count": 10}
+    for i in b["items"]:
+        assert i["osm_id"] is None if i["category"] == "area_count" else OSM_ID.match(i["osm_id"])
+        assert 75.8 < i["lon"] < 76.2 and 41.3 < i["lat"] < 41.6
+    assert len({i["ours"] for i in b["items"] if i["category"] == "street_name"}) == 20  # distinct streets

@@ -22,8 +22,9 @@ const roadWidth = ['match', ['get', 'highway'],
 
 const map = new maplibregl.Map({
   container: 'map',
-  bounds: manifest.boundary.bounds_wgs84,
-  fitBoundsOptions: { padding: 40 },
+  hash: true, // #zoom/lat/lon deep links (used by benchmark.html)
+  // Fit the city only when no deep link is given, so the hash wins.
+  ...(location.hash ? {} : { bounds: manifest.boundary.bounds_wgs84, fitBoundsOptions: { padding: 40 } }),
   attributionControl: false,
   style: {
     version: 8,

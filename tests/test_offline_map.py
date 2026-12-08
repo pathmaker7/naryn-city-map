@@ -72,6 +72,20 @@ def test_map_renders_with_network_blocked(server):
         page.check("#t-review")
         assert page.evaluate("window.__map.getLayoutProperty('review', 'visibility')") == "visible"
         page.screenshot(path=str(ROOT / "report/screenshot.png"))
+
+        # Deep link from the benchmark lands on that spot.
+        page.goto(server + "#18/41.4290/76.0026")
+        page.wait_for_function("window.__map && window.__map.loaded()", timeout=60000)
+        c = page.evaluate("[window.__map.getZoom(), window.__map.getCenter().lat, window.__map.getCenter().lng]")
+        assert round(c[0]) == 18 and abs(c[1] - 41.4290) < 1e-3 and abs(c[2] - 76.0026) < 1e-3, c
+
+        # Benchmark page: cards render, a verdict updates the score; their sites are never fetched.
+        page.goto(server + "benchmark.html")
+        page.wait_for_selector(".card")
+        assert page.locator(".card").count() == 60
+        page.locator("#street_name-1 button[data-provider='2gis']", has_text="same").click()
+        assert "1/1 same" in page.inner_text("#score")
+        page.evaluate("localStorage.clear()")
         browser.close()
     assert external == [], f"map tried to reach the network: {external}"
     assert failed == [], failed

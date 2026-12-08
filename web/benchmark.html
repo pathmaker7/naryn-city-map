@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naryn map benchmark vs 2GIS and Yandex</title>
+<style>
+  body { font: 14px/1.45 system-ui, sans-serif; margin: 0 auto; max-width: 900px; padding: 16px; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .rules { background: #fff6e0; border: 1px solid #f0d28a; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+  #score { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  #score td, #score th { border: 1px solid #ddd; padding: 4px 6px; text-align: left; }
+  .card { border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+  .card.done { border-color: #8bc48a; background: #f6fbf6; }
+  .cat { font-size: 12px; color: #666; }
+  .ours { font-size: 16px; margin: 2px 0 6px; }
+  .links a { margin-right: 12px; }
+  .row { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .row b { width: 64px; }
+  .row button { padding: 4px 10px; border: 1px solid #bbb; background: #fff; border-radius: 4px; cursor: pointer; }
+  .row button.on { background: #2e86de; color: #fff; border-color: #2e86de; }
+  .row input { width: 70px; padding: 3px; }
+  .bar { position: sticky; top: 0; background: #fff; padding: 8px 0; border-bottom: 1px solid #eee; display: flex; gap: 8px; flex-wrap: wrap; }
+  .bar button { padding: 6px 12px; }
+</style>
+</head>
+<body>
+<h1>Naryn map benchmark: our OSM map vs 2GIS and Yandex</h1>
+<p id="meta" class="cat"></p>
+<div class="rules">
+  <b>How:</b> for each card open the spot in 2GIS and in Yandex (links open their site in a new tab),
+  look, and press <b>same</b>, <b>different</b> or <b>missing</b> (they do not show it).
+  For <b>area</b> cards type how many places (shops, cafes, offices...) they show inside about 50 m.<br>
+  <b>Never type or copy their names, addresses or positions here or into OpenStreetMap.</b>
+  Yandex terms 4.6 and the 2GIS licence 5.1.8 forbid copying their data, and OSM forbids
+  copying from proprietary maps. A <b>different</b> or <b>missing</b> card becomes a walk task:
+  check it on the street and fix OSM from what you see (see docs/SURVEY.md).
+  Answers are saved in this browser only.
+</div>
+<div class="bar">
+  <button id="csv">Download results CSV</button>
+  <button id="tasks">Download survey tasks CSV</button>
+  <button id="reset">Clear answers</button>
+  <a href="index.html">Back to map</a>
+</div>
+<table id="score"></table>
+<div id="cards"></div>
+<script type="module" src="benchmark.js"></script>
+</body>
+</html>

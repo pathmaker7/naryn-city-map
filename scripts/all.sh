@@ -8,4 +8,5 @@ uv sync
 uv run playwright install chromium
 uv run python scripts/build.py
 uv run python scripts/audit.py
+uv run python scripts/benchmark.py
 uv run pytest -q
