@@ -25,6 +25,28 @@ NAME_KEYS = ["name", "name:ky", "name:ru", "name:en"]
 ROAD_KEYS = ["highway", *NAME_KEYS, "ref", "oneway", "access", "surface",
              "maxspeed", "lanes", "bridge", "tunnel", "layer", "junction"]
 ADDR_KEYS = ["addr:street", "addr:housenumber"]
+DETAIL_KEYS = ["opening_hours", "phone", "contact:phone", "website", "cuisine"]
+LAND_KEYS = ["landuse", "leisure", "natural", "water", "name"]
+# Place groups for the category buttons. First match wins; everything else is "other".
+GROUPS = [
+    ("food", "amenity", {"cafe", "restaurant", "fast_food", "bar", "pub", "food_court", "canteen"}),
+    ("health", "amenity", {"pharmacy", "hospital", "clinic", "doctors", "dentist"}),
+    ("health", "healthcare", None),
+    ("education", "amenity", {"school", "kindergarten", "college", "university", "library"}),
+    ("money", "amenity", {"bank", "atm", "bureau_de_change", "payment_terminal"}),
+    ("transport", "amenity", {"bus_station", "fuel", "taxi", "car_wash", "parking"}),
+    ("transport", "public_transport", None),
+    ("hotels", "tourism", {"hotel", "guest_house", "hostel", "motel", "apartment"}),
+    ("government", "amenity", {"townhall", "police", "post_office", "courthouse", "fire_station"}),
+    ("government", "office", {"government"}),
+    ("worship", "amenity", {"place_of_worship"}),
+    ("shops", "shop", None),
+    ("utilities", "amenity", {"waste_disposal", "water_point", "drinking_water", "toilets",
+                              "waste_basket", "recycling", "public_bath"}),
+    ("leisure", "leisure", None),
+    ("leisure", "historic", None),
+    ("leisure", "tourism", None),
+]
 
 
 def run(cmd):
@@ -130,10 +152,12 @@ def layer(rows, keys, extra=None):
 
 
 def poi_kind(r):
+    t = r["tags"]
+    group = next((g for g, k, vals in GROUPS if k in t and (vals is None or t[k] in vals)), "other")
     for k in POI_KEYS:
-        if k in r["tags"]:
-            return {"category": k, "kind": r["tags"][k]}
-    return {}
+        if k in t:
+            return {"category": k, "kind": t[k], "group": group}
+    return {"group": group}
 
 
 def main():
@@ -150,17 +174,22 @@ def main():
                        and r["geometry"].geom_type.endswith("Polygon")],
                       ["building", "name", *ADDR_KEYS])
     pois = layer([r for r in rows if any(k in r["tags"] for k in POI_KEYS)],
-                 [*NAME_KEYS, *ADDR_KEYS], poi_kind)
+                 [*NAME_KEYS, *ADDR_KEYS, *DETAIL_KEYS], poi_kind)
     pois["geometry"] = pois.geometry.representative_point()  # areas shown as points
     addresses = layer([r for r in rows if "addr:housenumber" in r["tags"]], ADDR_KEYS)
     addresses["geometry"] = addresses.geometry.representative_point()
+    land = layer([r for r in rows if r["geometry"].geom_type.endswith("Polygon")
+                  and "building" not in r["tags"]
+                  and any(k in r["tags"] for k in ("landuse", "leisure", "natural", "water"))], LAND_KEYS)
+    waterways = layer([r for r in rows if "waterway" in r["tags"]
+                       and r["geometry"].geom_type.endswith("LineString")], ["waterway", "name"])
     bnd = gpd.GeoDataFrame([{"osm_id": RELATION, **{k: bfeat["properties"].get(k) for k in NAME_KEYS},
                              "geometry": city}], geometry="geometry", crs="EPSG:4326")
 
     gpkg = EXPORT / "naryn.gpkg"
     gpkg.unlink(missing_ok=True)
     layers = {"boundary": bnd, "roads": roads, "buildings": buildings,
-              "pois": pois, "addresses": addresses}
+              "pois": pois, "addresses": addresses, "landcover": land, "waterways": waterways}
     for name, df in layers.items():
         df.to_file(gpkg, layer=name, driver="GPKG")
         df.to_file(EXPORT / f"{name}.geojson", driver="GeoJSON")

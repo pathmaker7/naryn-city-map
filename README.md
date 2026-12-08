@@ -47,7 +47,7 @@ which runs, in order:
 | 2. Web assets | `scripts/vendor.sh` | `web/vendor/` (MapLibre GL JS 6.21.0, Noto Sans glyphs, pinned) |
 | 3. Python env | `uv sync` and `uv run playwright install chromium` | `.venv/`, browser for the test |
 | 4. Extract + export | `uv run python scripts/build.py` | `data/build/`, `data/export/naryn.gpkg` + GeoJSON + `manifest.json`, `web/data/` |
-| 5. Audit | `uv run python scripts/audit.py` | `report/audit.md`, `audit.json`, `review.geojson`, `review_tasks.csv` |
+| 5. Audit | `uv run python scripts/audit.py`, `benchmark.py`, `fieldwork.py` | `report/audit.md`, `audit.json`, `review.geojson`, `review_tasks.csv`, `field_plan.csv`, `field_roads.csv`; `web/data/benchmark.json` |
 | 6. Tests | `uv run pytest -q` | `report/screenshot.png` |
 
 Generated data (`data/`, `web/data/`, `web/vendor/`) is not committed; the commands
@@ -64,7 +64,7 @@ read without building.
 3. `osmium extract -s smart` with that polygon. Ways crossing the boundary are kept
    **whole** (no clipping), so roads leaving the city stay connected; each feature has
    `in_city` = intersects the city polygon. Multipolygons are kept complete.
-4. Exports layers `boundary`, `roads`, `buildings`, `pois`, `addresses` to GeoPackage
+4. Exports layers `boundary`, `roads`, `buildings`, `pois`, `addresses`, `landcover`, `waterways` to GeoPackage
    and GeoJSON. Each feature keeps `osm_id` (`n`/`w`/`r` + id), `osm_version`,
    `osm_timestamp`, and all OSM tags as JSON in `tags`.
 
@@ -92,11 +92,17 @@ OSM import guidelines and explicit approval.
 
 ## The map
 
-- Pan, zoom, scale bar, click any feature for its OSM tags.
-- Search box: substring search over place names (all name languages), street names and
-  addresses in the local data. No geocoder.
-- Two review layers, off by default and separate from the normal map:
-  red = automated warnings (unreviewed), orange = ML building candidates (unverified).
+Two tabs in the side panel:
+
+- **Map**: search (places in every name language, streets, addresses), category
+  buttons (Food, Shops, Health, Education, Banks, Transport, Hotels, Government,
+  Parks, Worship, Water and waste points), a place card with address, hours, phone
+  and website when OSM has them, water, parks and land use drawn under the streets.
+- **Improve the map**: six numbered steps, the field plan layer, warnings and ML
+  candidates, and on any click "Fix this in OpenStreetMap", "Add a missing place
+  here" and "Leave a note". These are links to openstreetmap.org opened only when
+  clicked; the map itself loads nothing from the internet.
+- `benchmark.html`: score 60 sample items against 2GIS and Yandex (see docs/SURVEY.md).
 
 ## Sources and licences
 

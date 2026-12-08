@@ -3,44 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naryn City open map</title>
+<title>Naryn City map</title>
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <style>
-  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; }
-  #map { position: absolute; inset: 0; }
-  #panel { position: absolute; top: 10px; left: 10px; width: 300px; max-height: calc(100% - 40px);
-           overflow: auto; background: #fff; border-radius: 6px; padding: 10px;
-           box-shadow: 0 1px 4px rgba(0,0,0,.3); z-index: 1; }
-  #panel h1 { font-size: 16px; margin: 0 0 4px; }
-  #status { font-size: 12px; color: #555; margin-bottom: 8px; }
-  #q { width: 100%; box-sizing: border-box; padding: 6px; font-size: 14px; }
-  #results { list-style: none; margin: 6px 0; padding: 0; }
-  #results li { padding: 4px 2px; cursor: pointer; border-bottom: 1px solid #eee; }
-  #results li:hover, #results li:focus { background: #eef4ff; }
-  #results small { color: #666; }
-  fieldset { border: 1px solid #ddd; margin: 8px 0 0; padding: 6px 8px; font-size: 13px; }
-  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
-  .maplibregl-popup-content { font-size: 12px; max-width: 280px; }
-  .maplibregl-popup-content table td { padding: 0 4px; vertical-align: top; }
+  :root { --ink: #1f2328; --muted: #6a737d; --line: #e6e3dc; --accent: #1a73e8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  #map { position: absolute; inset: 0 0 0 380px; }
+  #side { position: absolute; inset: 0 auto 0 0; width: 380px; background: #fff; border-right: 1px solid var(--line);
+          display: flex; flex-direction: column; z-index: 2; }
+  header { padding: 12px 14px 0; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+  .tabs button { flex: 1; padding: 8px; border: 1px solid var(--line); background: #f7f6f2; border-radius: 8px;
+                 font: inherit; cursor: pointer; color: var(--muted); }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #q { width: 100%; padding: 11px 12px; border: 1px solid #d0ccc2; border-radius: 10px; font-size: 15px; outline: none; }
+  #q:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #1a73e833; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+          background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: #e8f0fe; border-color: var(--accent); }
+  .chip i, .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .chip small { color: var(--muted); }
+  #body { flex: 1; overflow: auto; border-top: 1px solid var(--line); padding: 4px 0; }
+  .item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 14px; cursor: pointer; border: 0; background: none;
+          width: 100%; text-align: left; font: inherit; }
+  .item:hover, .item:focus { background: #f5f8ff; outline: none; }
+  .item .dot { margin-top: 5px; }
+  .item b { display: block; font-weight: 600; }
+  .item span { color: var(--muted); font-size: 12px; }
+  .hint { color: var(--muted); padding: 10px 14px; font-size: 13px; }
+  .card { padding: 14px; }
+  .card h2 { font-size: 20px; margin: 0 0 2px; }
+  .card .kind { color: var(--muted); margin-bottom: 12px; }
+  .card dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; margin: 0 0 14px; font-size: 13px; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; overflow-wrap: anywhere; }
+  .btn { display: inline-block; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff;
+         color: var(--ink); text-decoration: none; font: inherit; font-size: 13px; cursor: pointer; margin: 0 6px 6px 0; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .back { border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; padding: 10px 14px 0; }
+  .note { font-size: 12px; color: var(--muted); padding: 10px 14px; border-top: 1px solid var(--line); }
+  .steps { margin: 0; padding: 6px 14px 0 32px; }
+  .steps li { margin: 0 0 12px; }
+  .steps label { display: block; margin-top: 4px; }
+  .rule { margin: 6px 14px 10px; padding: 8px 10px; background: #fff6e0; border: 1px solid #f0d28a; border-radius: 8px; font-size: 12px; }
+  code { background: #f2f0ea; padding: 1px 4px; border-radius: 4px; font-size: 12px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 720px) {
+    #side { inset: auto 0 0 0; width: 100%; height: 48%; border-right: 0; border-top: 1px solid var(--line); }
+    #map { inset: 0 0 48% 0; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 10px; }
+    .chip { flex: none; }
+  }
 </style>
 </head>
 <body>
+<aside id="side">
+  <header>
+    <div class="tabs" role="tablist">
+      <button id="tab-map" role="tab" aria-selected="true">Map</button>
+      <button id="tab-improve" role="tab" aria-selected="false">Improve the map</button>
+    </div>
+    <div id="search-box">
+      <input id="q" type="search" placeholder="Search a place, street or address" autocomplete="off" aria-label="Search">
+      <div class="chips" id="chips"></div>
+    </div>
+  </header>
+  <div id="body"></div>
+  <div class="note" id="status">Loading...</div>
+</aside>
 <div id="map"></div>
-<div id="panel">
-  <h1>Naryn City open map</h1>
-  <div id="status">Loading local data...</div>
-  <label for="q">Search places, streets, addresses</label>
-  <input id="q" type="search" placeholder="e.g. Ленин, school, 12" autocomplete="off">
-  <ul id="results"></ul>
-  <fieldset>
-    <legend>Review layers (not part of the normal map)</legend>
-    <label><input type="checkbox" id="t-review"> <span class="swatch" style="background:#d7191c"></span>Automated warnings (unreviewed)</label><br>
-    <label><input type="checkbox" id="t-cand"> <span class="swatch" style="background:#f39c12"></span>ML building candidates (unverified)</label><br>
-    <label><input type="checkbox" id="t-field"> <span class="swatch" style="background:#a63603"></span>Field plan: gaps to fix on the street (#1 = most)</label>
-  </fieldset>
-  <p style="font-size:12px;color:#555;margin:8px 0 0">Shows what OpenStreetMap contains, not verified ground truth.
-  Not for navigation. See report/audit.md.<br><a href="benchmark.html">Benchmark vs 2GIS and Yandex</a></p>
-</div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
