@@ -81,7 +81,11 @@ function render() {
   document.getElementById('cards').replaceChildren(...bench.items.map(card));
 }
 
-const csvCell = (v) => `"${String(v ?? '').replaceAll('"', '""')}"`;
+// OSM text is crowd-edited: a leading = + - @ would run as a spreadsheet formula.
+const csvCell = (v) => {
+  const s = String(v ?? '');
+  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replaceAll('"', '""')}"`;
+};
 function download(name, rows) {
   const blob = new Blob([rows.map((r) => r.map(csvCell).join(',')).join('\n')], { type: 'text/csv' });
   el('a', { href: URL.createObjectURL(blob), download: name }).click();
