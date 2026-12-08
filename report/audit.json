@@ -190,7 +190,7 @@
   "ml_candidates": {
     "source": {
       "source_url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
-      "retrieved_utc": "2026-12-08T11:24:59Z",
+      "retrieved_utc": "2026-12-08T11:28:37Z",
       "license": "CDLA-Permissive-2.0"
     },
     "ms_footprints_intersecting_city": 11339,
