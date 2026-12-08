@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naryn City open map</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  #panel { position: absolute; top: 10px; left: 10px; width: 300px; max-height: calc(100% - 40px);
+           overflow: auto; background: #fff; border-radius: 6px; padding: 10px;
+           box-shadow: 0 1px 4px rgba(0,0,0,.3); z-index: 1; }
+  #panel h1 { font-size: 16px; margin: 0 0 4px; }
+  #status { font-size: 12px; color: #555; margin-bottom: 8px; }
+  #q { width: 100%; box-sizing: border-box; padding: 6px; font-size: 14px; }
+  #results { list-style: none; margin: 6px 0; padding: 0; }
+  #results li { padding: 4px 2px; cursor: pointer; border-bottom: 1px solid #eee; }
+  #results li:hover, #results li:focus { background: #eef4ff; }
+  #results small { color: #666; }
+  fieldset { border: 1px solid #ddd; margin: 8px 0 0; padding: 6px 8px; font-size: 13px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+  .maplibregl-popup-content { font-size: 12px; max-width: 280px; }
+  .maplibregl-popup-content table td { padding: 0 4px; vertical-align: top; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1>Naryn City open map</h1>
+  <div id="status">Loading local data...</div>
+  <label for="q">Search places, streets, addresses</label>
+  <input id="q" type="search" placeholder="e.g. Ленин, school, 12" autocomplete="off">
+  <ul id="results"></ul>
+  <fieldset>
+    <legend>Review layers (not part of the normal map)</legend>
+    <label><input type="checkbox" id="t-review"> <span class="swatch" style="background:#d7191c"></span>Automated warnings (unreviewed)</label><br>
+    <label><input type="checkbox" id="t-cand"> <span class="swatch" style="background:#f39c12"></span>ML building candidates (unverified)</label>
+  </fieldset>
+  <p style="font-size:12px;color:#555;margin:8px 0 0">Shows what OpenStreetMap contains, not verified ground truth.
+  Not for navigation. See report/audit.md.</p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

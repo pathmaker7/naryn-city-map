@@ -1,0 +1,335 @@
+{
+  "data_timestamp": "2026-12-07T21:21:35Z",
+  "source": "https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261207.osm.pbf",
+  "boundary": {
+    "relation": "r15577641",
+    "version": 4,
+    "timestamp": "2025-02-25T17:17:55Z",
+    "name": "Нарын шаары",
+    "name:en": "Naryn City",
+    "bounds_wgs84": [
+      75.874672,
+      41.411562,
+      76.075612,
+      41.438724
+    ]
+  },
+  "method": "Counts objects whose geometry intersects the city polygon (ways crossing the boundary are counted and kept whole). Points must lie inside.",
+  "highways": {
+    "highway_ways_intersecting_city": 812,
+    "by_highway_value": {
+      "residential": {
+        "segments": 477,
+        "named": 221,
+        "unnamed": 256
+      },
+      "service": {
+        "segments": 135,
+        "unnamed": 135
+      },
+      "footway": {
+        "segments": 85,
+        "unnamed": 85
+      },
+      "track": {
+        "segments": 39,
+        "unnamed": 39
+      },
+      "tertiary": {
+        "segments": 24,
+        "named": 15,
+        "unnamed": 9
+      },
+      "primary": {
+        "segments": 18,
+        "named": 13,
+        "unnamed": 5
+      },
+      "unclassified": {
+        "segments": 11,
+        "named": 4,
+        "unnamed": 7
+      },
+      "trunk": {
+        "segments": 10,
+        "named": 10
+      },
+      "secondary": {
+        "segments": 5,
+        "unnamed": 2,
+        "named": 3
+      },
+      "construction": {
+        "segments": 3,
+        "unnamed": 3
+      },
+      "tertiary_link": {
+        "segments": 2,
+        "unnamed": 2
+      },
+      "living_street": {
+        "segments": 2,
+        "unnamed": 2
+      },
+      "path": {
+        "segments": 1,
+        "unnamed": 1
+      }
+    },
+    "by_group": {
+      "motor": {
+        "segments": 549,
+        "named": 266,
+        "unnamed": 283
+      },
+      "pedestrian": {
+        "segments": 86,
+        "unnamed": 86
+      },
+      "service": {
+        "segments": 135,
+        "unnamed": 135
+      },
+      "track": {
+        "segments": 39,
+        "unnamed": 39
+      },
+      "other": {
+        "segments": 3,
+        "unnamed": 3
+      }
+    },
+    "routing_tag_presence": {
+      "motor": {
+        "surface": 35,
+        "maxspeed": 30,
+        "lanes": 10,
+        "oneway": 8,
+        "access": 1
+      },
+      "all": {
+        "surface": 36,
+        "maxspeed": 30,
+        "lanes": 10,
+        "oneway": 10,
+        "access": 1
+      },
+      "pedestrian": {
+        "surface": 1
+      },
+      "service": {
+        "oneway": 2
+      }
+    },
+    "road_language_tags": {
+      "name": 266,
+      "name:ky": 30,
+      "name:ru": 52,
+      "name:en": 47
+    }
+  },
+  "turn_restriction_relations": 0,
+  "topology": {
+    "graph": "drivable = motor classes + service, edges between consecutive OSM node ids; tracks and pedestrian ways excluded",
+    "drivable_ways_in_extract": 684,
+    "drivable_ways_intersecting_city": 684,
+    "components": 1,
+    "largest_component_ways": 684,
+    "ways_outside_largest_component": 0,
+    "dead_end_nodes": {
+      "total": 350,
+      "near_or_outside_boundary": 40,
+      "almost_junction": 2,
+      "plain": 308
+    },
+    "crossings_without_junction": 0,
+    "duplicate_highway_way_groups": 0,
+    "self_intersecting_roads": 0,
+    "thresholds_m": {
+      "almost_junction": 5.0,
+      "boundary_near": 30.0
+    }
+  },
+  "features": {
+    "buildings": {
+      "building_objects": 15859,
+      "building_polygons": 15857,
+      "invalid_geometry": 0,
+      "identical_duplicates": 0,
+      "overlap_pairs_over_50pct": 1,
+      "with_addr_housenumber": 271
+    },
+    "addresses": {
+      "objects_with_addr_housenumber": 296,
+      "also_with_addr_street": 290,
+      "note": "Separate measures. Their ratio to building count is NOT address completeness."
+    },
+    "place_categories": {
+      "counts_by_key": {
+        "amenity": 734,
+        "public_transport": 37,
+        "tourism": 34,
+        "shop": 260,
+        "craft": 4,
+        "office": 31,
+        "historic": 11,
+        "leisure": 49,
+        "healthcare": 17
+      },
+      "note": "An object can carry several keys (e.g. amenity and shop), so these overlap."
+    },
+    "language_tags_all_named_objects": {
+      "name": 821,
+      "name:ky": 98,
+      "name:ru": 161,
+      "name:en": 149
+    },
+    "possible_duplicate_pois": 1,
+    "objects_with_fixme": 2
+  },
+  "ml_candidates": {
+    "source": {
+      "source_url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+      "retrieved_utc": "2026-12-08T09:43:11Z",
+      "license": "CDLA-Permissive-2.0"
+    },
+    "ms_footprints_intersecting_city": 11339,
+    "ms_without_any_osm_building": 2102,
+    "osm_buildings_in_city_without_any_ms_footprint": 5227,
+    "note": "ML output is a cross-check, not ground truth. A mismatch can be an OSM gap, a demolished building, or an ML error."
+  },
+  "issue_counts": {
+    "almost_junction": 2,
+    "overlapping_buildings": 1,
+    "possible_duplicate_poi": 1,
+    "fixme_tag": 2
+  },
+  "review_tasks": 17,
+  "completed_reviews": 0,
+  "baseline_2026_12_07": {
+    "note": "Different tool (Overpass area query) and snapshot; differences are reported, not reconciled.",
+    "rows": {
+      "highway_ways": {
+        "baseline": 812,
+        "now": 812,
+        "diff": 0
+      },
+      "named_highway_ways": {
+        "baseline": 266,
+        "now": 266,
+        "diff": 0
+      },
+      "building_objects": {
+        "baseline": 15859,
+        "now": 15859,
+        "diff": 0
+      },
+      "addr_housenumber": {
+        "baseline": 296,
+        "now": 296,
+        "diff": 0
+      },
+      "addr_housenumber_and_street": {
+        "baseline": 290,
+        "now": 290,
+        "diff": 0
+      },
+      "amenity": {
+        "baseline": 734,
+        "now": 734,
+        "diff": 0
+      },
+      "shop": {
+        "baseline": 260,
+        "now": 260,
+        "diff": 0
+      },
+      "tourism": {
+        "baseline": 34,
+        "now": 34,
+        "diff": 0
+      },
+      "public_transport": {
+        "baseline": 37,
+        "now": 37,
+        "diff": 0
+      },
+      "oneway": {
+        "baseline": 10,
+        "now": 10,
+        "diff": 0
+      },
+      "access": {
+        "baseline": 1,
+        "now": 1,
+        "diff": 0
+      },
+      "surface": {
+        "baseline": 36,
+        "now": 36,
+        "diff": 0
+      },
+      "maxspeed": {
+        "baseline": 30,
+        "now": 30,
+        "diff": 0
+      },
+      "lanes": {
+        "baseline": 10,
+        "now": 10,
+        "diff": 0
+      }
+    }
+  },
+  "status": [
+    {
+      "fact": "Road geometry exists",
+      "mapped": "812 highway ways",
+      "checked": "topology: components, dead ends, crossings, duplicates",
+      "verified": 0,
+      "unknown": "positional accuracy (no permitted current imagery reviewed)"
+    },
+    {
+      "fact": "Road connectivity",
+      "mapped": "684 drivable ways",
+      "checked": "1 components, 2 almost-junctions, 0 crossings without node",
+      "verified": 0,
+      "unknown": "whether flagged warnings are real errors"
+    },
+    {
+      "fact": "Street names",
+      "mapped": "266 of 549 motor-road segments named",
+      "checked": "presence and language tags only",
+      "verified": 0,
+      "unknown": "correctness of every name; names of unnamed segments"
+    },
+    {
+      "fact": "Building footprints",
+      "mapped": "15859 building objects",
+      "checked": "validity, duplicates, overlaps, ML footprint cross-check",
+      "verified": 0,
+      "unknown": "current existence and shape (no permitted current imagery reviewed)"
+    },
+    {
+      "fact": "Addresses",
+      "mapped": "296 objects with addr:housenumber",
+      "checked": "presence only",
+      "verified": 0,
+      "unknown": "address of every other building; correctness of tagged ones (no official address registry found)"
+    },
+    {
+      "fact": "Routing rules (oneway, access, maxspeed, lanes, turn restrictions)",
+      "mapped": "oneway 8, access 1, surface 35, maxspeed 30, lanes 10 (motor-road segments)",
+      "checked": "presence only",
+      "verified": 0,
+      "unknown": "all untagged segments: default or unknown cannot be told apart"
+    },
+    {
+      "fact": "Places (amenity, shop, ...)",
+      "mapped": "{\"amenity\": 734, \"public_transport\": 37, \"tourism\": 34, \"shop\": 260, \"craft\": 4, \"office\": 31, \"historic\": 11, \"leisure\": 49, \"healthcare\": 17}",
+      "checked": "duplicate proximity check",
+      "verified": 0,
+      "unknown": "whether each place exists, is open, or is named correctly"
+    }
+  ]
+}

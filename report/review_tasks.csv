@@ -1,0 +1,18 @@
+task_id,check,osm_ids,question,lon,lat
+almost_junction-1,almost_junction,"w169187305,n1803510505,w486272348",Confirm on the ground or with permitted imagery whether this warning is a real error,75.980747,41.426857
+almost_junction-2,almost_junction,"w1118563725,n6196642402,w661877309",Confirm on the ground or with permitted imagery whether this warning is a real error,76.025695,41.421558
+name-w1464597665,street_name,w1464597665,Confirm street name on a local sign or official source: Жусупов көчөсү,76.020857,41.423136
+name-w66701660,street_name,w66701660,Confirm street name on a local sign or official source: Түлөбердиев көчөсү,76.015596,41.422376
+name-w66701420,street_name,w66701420,Confirm street name on a local sign or official source: Заярко көчөсү,76.029463,41.43184
+name-w170745321,street_name,w170745321,Confirm street name on a local sign or official source: Т.Айтматов улица,75.932902,41.428135
+name-w170338460,street_name,w170338460,Confirm street name on a local sign or official source: Осмонова улица,76.037238,41.428888
+name-w66701564,street_name,w66701564,Confirm street name on a local sign or official source: Жаныл-Мырза улица,75.991239,41.427259
+name-w447676990,street_name,w447676990,Confirm street name on a local sign or official source: Ак-Моор улица,75.973706,41.429271
+name-w169187385,street_name,w169187385,Confirm street name on a local sign or official source: Тамчы-Булак улица,75.933627,41.426067
+name-w1553264952,street_name,w1553264952,Confirm street name on a local sign or official source: Раззаков көчөсү,76.019862,41.423455
+name-w169187459,street_name,w169187459,Confirm street name on a local sign or official source: Сагынбая Орозбакова улица,75.989453,41.429839
+name-w422946925,street_name,w422946925,Confirm street name on a local sign or official source: Раззаков көчөсү,76.010191,41.42236
+name-w170906296,street_name,w170906296,Confirm street name on a local sign or official source: Шабдана Баатыра улица,75.943021,41.431032
+name-w170745325,street_name,w170745325,Confirm street name on a local sign or official source: Айтматов Т. улица,75.931156,41.428575
+name-w66701489,street_name,w66701489,Confirm street name on a local sign or official source: Табалдиева улица,76.040136,41.423704
+name-w66701473,street_name,w66701473,Confirm street name on a local sign or official source: Биримдик улица,76.056825,41.427278
