@@ -70,6 +70,15 @@ read without building.
    and GeoJSON. Each feature keeps `osm_id` (`n`/`w`/`r` + id), `osm_version`,
    `osm_timestamp`, and all OSM tags as JSON in `tags`.
 
+## Automatic nightly update
+
+`.github/workflows/update.yml` runs every night at 03:30 UTC (09:30 Bishkek) and on
+demand (Actions tab, "Run workflow"): it downloads the newest OSM snapshot, rebuilds,
+audits, runs every test, commits `report/` (with one new row in `report/history.csv`
+per snapshot, so progress on house numbers, street names and places shows over time)
+and publishes `web/` to GitHub Pages. Any OSM edit made in Naryn shows up the next day.
+If a test fails, nothing is published and the old site stays up.
+
 ## Updating the data
 
 Run `scripts/all.sh` again. Then compare `report/audit.md` with the committed version

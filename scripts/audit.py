@@ -485,7 +485,27 @@ def main():
     (WEB / "candidates.geojson").write_text(fc(cand))
     (ROOT / "data/export/ms_building_candidates.geojson").write_text(fc(cand))
     (REPORT / "audit.md").write_text(render_md(audit))
+    append_history(audit)
     print(json.dumps({"issues": audit["issue_counts"], "candidates": len(cand), "tasks": n_tasks}))
+
+
+def append_history(a):
+    """One row per OSM snapshot, so progress on the gaps shows over time."""
+    path = REPORT / "history.csv"
+    motor = a["highways"]["by_group"].get("motor", {})
+    row = {"data_timestamp": a["data_timestamp"],
+           "highway_ways": a["highways"]["highway_ways_intersecting_city"],
+           "motor_segments_named": motor.get("named", 0), "motor_segments": motor.get("segments", 0),
+           "buildings": a["features"]["buildings"]["building_objects"],
+           "addr_housenumber": a["features"]["addresses"]["objects_with_addr_housenumber"],
+           "place_tags_overlapping": sum(a["features"]["place_categories"]["counts_by_key"].values()),
+           "completed_reviews": a["completed_reviews"]}
+    rows = list(csv.DictReader(path.open())) if path.exists() else []
+    rows = [r for r in rows if r["data_timestamp"] != row["data_timestamp"]] + [row]
+    with path.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(row))
+        w.writeheader()
+        w.writerows(rows)
 
 
 def render_md(a):
