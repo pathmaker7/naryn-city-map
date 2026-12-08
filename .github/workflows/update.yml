@@ -1,5 +1,6 @@
 # Nightly: fresh OSM snapshot, rebuild, audit, test, publish to GitHub Pages.
 # Every OSM edit made in Naryn appears on the site the next day with no manual step.
+# Actions are pinned to commit SHAs (tag in the comment); only the deploy job can write Pages.
 name: Nightly update
 
 on:
@@ -7,10 +8,7 @@ on:
     - cron: "30 3 * * *"   # 03:30 UTC = 09:30 Bishkek; Geofabrik publishes around 21:00 to 23:00 UTC
   workflow_dispatch:
 
-permissions:
-  contents: write   # commit report/ (audit, history) back to main
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: nightly
@@ -19,14 +17,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write   # commit report/ (audit, history) back to main
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Install osmium-tool
         run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-      - uses: astral-sh/setup-uv@v10.4.2   # this action publishes no major tag
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - name: Browser for the offline test
         run: uv sync && uv run playwright install --with-deps chromium
       - name: Fetch, build, audit, test
@@ -38,9 +35,20 @@ jobs:
           git add report/
           git diff --cached --quiet || git commit -m "Nightly report: OSM snapshot $(python3 -c 'import json;print(json.load(open("data/export/manifest.json"))["source"]["osmosis_replication_timestamp"])')"
           git push
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
           path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
