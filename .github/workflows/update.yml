@@ -32,8 +32,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commit only when the data moved: history.csv changes with a new OSM snapshot or a
+          # new recorded review. Download timestamps and screenshot pixels alone are noise.
+          if git diff --quiet HEAD -- report/history.csv; then echo "No new snapshot or review: nothing to commit"; exit 0; fi
           git add report/
-          git diff --cached --quiet || git commit -m "Nightly report: OSM snapshot $(python3 -c 'import json;print(json.load(open("data/export/manifest.json"))["source"]["osmosis_replication_timestamp"])')"
+          git commit -m "Nightly report: OSM snapshot $(python3 -c 'import json;print(json.load(open("data/export/manifest.json"))["source"]["osmosis_replication_timestamp"])')"
           git push
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
