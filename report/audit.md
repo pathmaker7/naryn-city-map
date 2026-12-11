@@ -1,7 +1,7 @@
 # Naryn City OSM audit
 
-- Data timestamp (Geofabrik replication): **2026-12-09T21:20:55Z**
-- Source file: https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261209.osm.pbf
+- Data timestamp (Geofabrik replication): **2026-12-10T21:21:06Z**
+- Source file: https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261210.osm.pbf
 - Area: OSM relation r15577641 (Нарын шаары, version 4, last edited 2025-02-25T17:17:55Z), bounds [75.874672, 41.411562, 76.075612, 41.438724]
 - Method: Counts objects whose geometry intersects the city polygon (ways crossing the boundary are counted and kept whole). Points must lie inside.
 - Everything below is OSM content plus automated checks. None of it is ground truth.
@@ -85,7 +85,7 @@ Graph: drivable = motor classes + service, edges between consecutive OSM node id
 
 ## Machine learning building candidates
 
-- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-10T03:41:10Z)
+- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-11T03:40:26Z)
 - ML footprints intersecting city: 11339
 - ML footprints touching no OSM building (candidates): 2102
 - OSM buildings in city touching no ML footprint: 5227
