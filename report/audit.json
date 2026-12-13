@@ -1,6 +1,6 @@
 {
-  "data_timestamp": "2026-12-11T21:21:20Z",
-  "source": "https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261211.osm.pbf",
+  "data_timestamp": "2026-12-12T21:21:21Z",
+  "source": "https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261212.osm.pbf",
   "boundary": {
     "relation": "r15577641",
     "version": 4,
@@ -152,8 +152,8 @@
   },
   "features": {
     "buildings": {
-      "building_objects": 15859,
-      "building_polygons": 15857,
+      "building_objects": 15858,
+      "building_polygons": 15856,
       "invalid_geometry": 0,
       "identical_duplicates": 0,
       "overlap_pairs_over_50pct": 1,
@@ -168,21 +168,21 @@
       "counts_by_key": {
         "amenity": 734,
         "public_transport": 37,
-        "tourism": 34,
-        "shop": 260,
+        "tourism": 35,
+        "shop": 263,
         "craft": 4,
         "office": 31,
+        "leisure": 50,
         "historic": 11,
-        "leisure": 49,
         "healthcare": 17
       },
       "note": "An object can carry several keys (e.g. amenity and shop), so these overlap."
     },
     "language_tags_all_named_objects": {
-      "name": 821,
+      "name": 826,
       "name:ky": 98,
-      "name:ru": 161,
-      "name:en": 149
+      "name:ru": 164,
+      "name:en": 151
     },
     "possible_duplicate_pois": 1,
     "objects_with_fixme": 2
@@ -190,7 +190,7 @@
   "ml_candidates": {
     "source": {
       "source_url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
-      "retrieved_utc": "2026-12-12T03:38:53Z",
+      "retrieved_utc": "2026-12-13T03:42:31Z",
       "license": "CDLA-Permissive-2.0"
     },
     "ms_footprints_intersecting_city": 11339,
@@ -221,8 +221,8 @@
       },
       "building_objects": {
         "baseline": 15859,
-        "now": 15859,
-        "diff": 0
+        "now": 15858,
+        "diff": -1
       },
       "addr_housenumber": {
         "baseline": 296,
@@ -241,13 +241,13 @@
       },
       "shop": {
         "baseline": 260,
-        "now": 260,
-        "diff": 0
+        "now": 263,
+        "diff": 3
       },
       "tourism": {
         "baseline": 34,
-        "now": 34,
-        "diff": 0
+        "now": 35,
+        "diff": 1
       },
       "public_transport": {
         "baseline": 37,
@@ -305,7 +305,7 @@
     },
     {
       "fact": "Building footprints",
-      "mapped": "15859 building objects",
+      "mapped": "15858 building objects",
       "checked": "validity, duplicates, overlaps, ML footprint cross-check",
       "verified": 0,
       "unknown": "current existence and shape (no permitted current imagery reviewed)"
@@ -326,7 +326,7 @@
     },
     {
       "fact": "Places (amenity, shop, ...)",
-      "mapped": "{\"amenity\": 734, \"public_transport\": 37, \"tourism\": 34, \"shop\": 260, \"craft\": 4, \"office\": 31, \"historic\": 11, \"leisure\": 49, \"healthcare\": 17}",
+      "mapped": "{\"amenity\": 734, \"public_transport\": 37, \"tourism\": 35, \"shop\": 263, \"craft\": 4, \"office\": 31, \"leisure\": 50, \"historic\": 11, \"healthcare\": 17}",
       "checked": "duplicate proximity check",
       "verified": 0,
       "unknown": "whether each place exists, is open, or is named correctly"
