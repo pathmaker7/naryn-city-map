@@ -1,7 +1,7 @@
 # Naryn City OSM audit
 
-- Data timestamp (Geofabrik replication): **2026-12-14T21:21:21Z**
-- Source file: https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261214.osm.pbf
+- Data timestamp (Geofabrik replication): **2026-12-15T21:21:14Z**
+- Source file: https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261215.osm.pbf
 - Area: OSM relation r15577641 (Нарын шаары, version 4, last edited 2025-02-25T17:17:55Z), bounds [75.874672, 41.411562, 76.075612, 41.438724]
 - Method: Counts objects whose geometry intersects the city polygon (ways crossing the boundary are counted and kept whole). Points must lie inside.
 - Everything below is OSM content plus automated checks. None of it is ground truth.
@@ -16,7 +16,7 @@
 | Building footprints | 15858 building objects | validity, duplicates, overlaps, ML footprint cross-check | 0 | current existence and shape (no permitted current imagery reviewed) |
 | Addresses | 296 objects with addr:housenumber | presence only | 0 | address of every other building; correctness of tagged ones (no official address registry found) |
 | Routing rules (oneway, access, maxspeed, lanes, turn restrictions) | oneway 8, access 1, surface 35, maxspeed 30, lanes 10 (motor-road segments) | presence only | 0 | all untagged segments: default or unknown cannot be told apart |
-| Places (amenity, shop, ...) | {"amenity": 734, "public_transport": 37, "tourism": 35, "shop": 263, "craft": 4, "office": 31, "leisure": 50, "historic": 11, "healthcare": 17} | duplicate proximity check | 0 | whether each place exists, is open, or is named correctly |
+| Places (amenity, shop, ...) | {"amenity": 733, "public_transport": 37, "tourism": 35, "shop": 263, "craft": 4, "office": 31, "historic": 11, "healthcare": 17, "leisure": 50} | duplicate proximity check | 0 | whether each place exists, is open, or is named correctly |
 
 Completed independent reviews on file: 0. Verified counts come only from reviews/completed.csv.
 
@@ -77,15 +77,15 @@ Graph: drivable = motor classes + service, edges between consecutive OSM node id
 
 - Buildings: {'building_objects': 15858, 'building_polygons': 15856, 'invalid_geometry': 0, 'identical_duplicates': 0, 'overlap_pairs_over_50pct': 1, 'with_addr_housenumber': 271}
 - Addresses: {'objects_with_addr_housenumber': 296, 'also_with_addr_street': 290, 'note': 'Separate measures. Their ratio to building count is NOT address completeness.'}
-- Place categories: {'counts_by_key': {'amenity': 734, 'public_transport': 37, 'tourism': 35, 'shop': 263, 'craft': 4, 'office': 31, 'leisure': 50, 'historic': 11, 'healthcare': 17}, 'note': 'An object can carry several keys (e.g. amenity and shop), so these overlap.'}
-- Language tags on named objects: {'name': 826, 'name:ky': 98, 'name:ru': 164, 'name:en': 151}
+- Place categories: {'counts_by_key': {'amenity': 733, 'public_transport': 37, 'tourism': 35, 'shop': 263, 'craft': 4, 'office': 31, 'historic': 11, 'healthcare': 17, 'leisure': 50}, 'note': 'An object can carry several keys (e.g. amenity and shop), so these overlap.'}
+- Language tags on named objects: {'name': 824, 'name:ky': 97, 'name:ru': 163, 'name:en': 150}
 - Road language tags: {'name': 266, 'name:ky': 30, 'name:ru': 52, 'name:en': 47}
 - Translated and transliterated names are unverified unless a review confirms them.
 - Objects with fixme: 2
 
 ## Machine learning building candidates
 
-- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-15T03:42:31Z)
+- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-16T03:34:04Z)
 - ML footprints intersecting city: 11339
 - ML footprints touching no OSM building (candidates): 2102
 - OSM buildings in city touching no ML footprint: 5227
@@ -115,7 +115,7 @@ Different tool (Overpass area query) and snapshot; differences are reported, not
 | building_objects | 15859 | 15858 | -1 |
 | addr_housenumber | 296 | 296 | +0 |
 | addr_housenumber_and_street | 290 | 290 | +0 |
-| amenity | 734 | 734 | +0 |
+| amenity | 734 | 733 | -1 |
 | shop | 260 | 263 | +3 |
 | tourism | 34 | 35 | +1 |
 | public_transport | 37 | 37 | +0 |

@@ -38,15 +38,15 @@ w170744120,residential,313,no hint in OSM,https://www.openstreetmap.org/edit?way
 w422900042,residential,309,continues straight from named road 'Чынгыш уулу А. улица',https://www.openstreetmap.org/edit?way=422900042
 w170916972,residential,308,no hint in OSM,https://www.openstreetmap.org/edit?way=170916972
 w171737738,residential,302,no hint in OSM,https://www.openstreetmap.org/edit?way=171737738
-w170338417,residential,298,no hint in OSM,https://www.openstreetmap.org/edit?way=170338417
 w1232843766,residential,298,3 building(s) within 30 m have addr:street='Раззакова улица',https://www.openstreetmap.org/edit?way=1232843766
+w170338417,residential,298,no hint in OSM,https://www.openstreetmap.org/edit?way=170338417
 w66701452,residential,296,no hint in OSM,https://www.openstreetmap.org/edit?way=66701452
 w169187313,residential,294,no hint in OSM,https://www.openstreetmap.org/edit?way=169187313
 w171737745,residential,289,no hint in OSM,https://www.openstreetmap.org/edit?way=171737745
 w169187305,residential,289,1 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187305
 w170338455,residential,284,continues straight from named road 'Табалдиева улица',https://www.openstreetmap.org/edit?way=170338455
-w170338439,residential,283,no hint in OSM,https://www.openstreetmap.org/edit?way=170338439
 w421965795,residential,283,1 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=421965795
+w170338439,residential,283,no hint in OSM,https://www.openstreetmap.org/edit?way=170338439
 w170338444,residential,282,no hint in OSM,https://www.openstreetmap.org/edit?way=170338444
 w170744059,residential,270,no hint in OSM,https://www.openstreetmap.org/edit?way=170744059
 w384964555,residential,269,4 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=384964555
@@ -72,8 +72,8 @@ w27450343,residential,206,no hint in OSM,https://www.openstreetmap.org/edit?way=
 w169187367,residential,198,1 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187367
 w66701455,residential,198,no hint in OSM,https://www.openstreetmap.org/edit?way=66701455
 w169187454,residential,195,2 building(s) within 30 m have addr:street='Шералиева улица',https://www.openstreetmap.org/edit?way=169187454
-w171737792,residential,193,no hint in OSM,https://www.openstreetmap.org/edit?way=171737792
 w170338427,residential,193,no hint in OSM,https://www.openstreetmap.org/edit?way=170338427
+w171737792,residential,193,no hint in OSM,https://www.openstreetmap.org/edit?way=171737792
 w170338435,residential,187,no hint in OSM,https://www.openstreetmap.org/edit?way=170338435
 w1138241862,residential,186,no hint in OSM,https://www.openstreetmap.org/edit?way=1138241862
 w169187400,residential,185,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187400
@@ -86,31 +86,31 @@ w169187312,residential,169,no hint in OSM,https://www.openstreetmap.org/edit?way
 w171741903,residential,167,no hint in OSM,https://www.openstreetmap.org/edit?way=171741903
 w170896523,residential,165,no hint in OSM,https://www.openstreetmap.org/edit?way=170896523
 w170338418,residential,159,no hint in OSM,https://www.openstreetmap.org/edit?way=170338418
-w169187432,residential,157,no hint in OSM,https://www.openstreetmap.org/edit?way=169187432
 w170744155,residential,157,no hint in OSM,https://www.openstreetmap.org/edit?way=170744155
+w169187432,residential,157,no hint in OSM,https://www.openstreetmap.org/edit?way=169187432
 w169187347,residential,155,6 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187347
-w459550695,residential,153,no hint in OSM,https://www.openstreetmap.org/edit?way=459550695
 w170896536,residential,153,no hint in OSM,https://www.openstreetmap.org/edit?way=170896536
 w422019439,unclassified,153,no hint in OSM,https://www.openstreetmap.org/edit?way=422019439
+w459550695,residential,153,no hint in OSM,https://www.openstreetmap.org/edit?way=459550695
 w169187418,residential,152,2 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187418
 w170916975,unclassified,151,no hint in OSM,https://www.openstreetmap.org/edit?way=170916975
-w66701530,residential,150,1 building(s) within 30 m have addr:street='Турдубаева Ж. улица',https://www.openstreetmap.org/edit?way=66701530
 w1138241861,residential,150,no hint in OSM,https://www.openstreetmap.org/edit?way=1138241861
+w66701530,residential,150,1 building(s) within 30 m have addr:street='Турдубаева Ж. улица',https://www.openstreetmap.org/edit?way=66701530
 w447676987,tertiary,149,continues straight from named road 'Исакова М. улица'; 2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=447676987
 w170896588,residential,147,no hint in OSM,https://www.openstreetmap.org/edit?way=170896588
-w169187390,residential,145,no hint in OSM,https://www.openstreetmap.org/edit?way=169187390
 w170885961,residential,145,continues straight from named road 'Тиленбаева улица',https://www.openstreetmap.org/edit?way=170885961
+w169187390,residential,145,no hint in OSM,https://www.openstreetmap.org/edit?way=169187390
 w1225852655,residential,143,no hint in OSM,https://www.openstreetmap.org/edit?way=1225852655
 w169187438,residential,142,no hint in OSM,https://www.openstreetmap.org/edit?way=169187438
-w66701533,secondary,140,continues straight from named road 'Ажыбек-Баатыр улица',https://www.openstreetmap.org/edit?way=66701533
 w171748211,residential,140,no hint in OSM,https://www.openstreetmap.org/edit?way=171748211
 w170338449,residential,140,no hint in OSM,https://www.openstreetmap.org/edit?way=170338449
+w66701533,secondary,140,continues straight from named road 'Ажыбек-Баатыр улица',https://www.openstreetmap.org/edit?way=66701533
 w170338421,residential,139,no hint in OSM,https://www.openstreetmap.org/edit?way=170338421
 w169187420,residential,137,no hint in OSM,https://www.openstreetmap.org/edit?way=169187420
 w169187429,residential,137,no hint in OSM,https://www.openstreetmap.org/edit?way=169187429
 w169187384,residential,137,1 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187384
-w1432165777,tertiary,136,continues straight from named road 'Сагынбая Орозбакова улица'; 2 building(s) within 30 m have addr:street='Достук улица',https://www.openstreetmap.org/edit?way=1432165777
 w169187375,residential,136,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187375
+w1432165777,tertiary,136,continues straight from named road 'Сагынбая Орозбакова улица'; 2 building(s) within 30 m have addr:street='Достук улица',https://www.openstreetmap.org/edit?way=1432165777
 w169187386,residential,136,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187386
 w169413072,residential,135,no hint in OSM,https://www.openstreetmap.org/edit?way=169413072
 w169187369,residential,132,1 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187369
@@ -118,8 +118,8 @@ w170338443,residential,132,no hint in OSM,https://www.openstreetmap.org/edit?way
 w169431391,residential,132,3 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169431391
 w447676986,residential,131,no hint in OSM,https://www.openstreetmap.org/edit?way=447676986
 w1463672605,residential,130,no hint in OSM,https://www.openstreetmap.org/edit?way=1463672605
-w169187435,residential,129,no hint in OSM,https://www.openstreetmap.org/edit?way=169187435
 w1232843768,residential,129,6 building(s) within 30 m have addr:street='Раззакова улица',https://www.openstreetmap.org/edit?way=1232843768
+w169187435,residential,129,no hint in OSM,https://www.openstreetmap.org/edit?way=169187435
 w422900038,residential,126,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=422900038
 w1118322413,residential,125,no hint in OSM,https://www.openstreetmap.org/edit?way=1118322413
 w421965793,unclassified,124,1 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=421965793
@@ -127,14 +127,14 @@ w170744128,residential,123,no hint in OSM,https://www.openstreetmap.org/edit?way
 w1183640600,residential,122,no hint in OSM,https://www.openstreetmap.org/edit?way=1183640600
 w169187368,residential,121,no hint in OSM,https://www.openstreetmap.org/edit?way=169187368
 w1105795631,residential,120,no hint in OSM,https://www.openstreetmap.org/edit?way=1105795631
-w66701615,residential,116,no hint in OSM,https://www.openstreetmap.org/edit?way=66701615
 w169187363,residential,116,no hint in OSM,https://www.openstreetmap.org/edit?way=169187363
+w66701615,residential,116,no hint in OSM,https://www.openstreetmap.org/edit?way=66701615
 w171737775,residential,115,no hint in OSM,https://www.openstreetmap.org/edit?way=171737775
-w66701592,residential,113,no hint in OSM,https://www.openstreetmap.org/edit?way=66701592
 w169187380,residential,113,3 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187380
-w169187425,residential,113,2 building(s) within 30 m have addr:street='Качкынова улица',https://www.openstreetmap.org/edit?way=169187425
 w170338744,residential,113,no hint in OSM,https://www.openstreetmap.org/edit?way=170338744
+w169187425,residential,113,2 building(s) within 30 m have addr:street='Качкынова улица',https://www.openstreetmap.org/edit?way=169187425
 w1225852657,residential,113,3 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=1225852657
+w66701592,residential,113,no hint in OSM,https://www.openstreetmap.org/edit?way=66701592
 w170338445,residential,112,no hint in OSM,https://www.openstreetmap.org/edit?way=170338445
 w66701470,residential,110,no hint in OSM,https://www.openstreetmap.org/edit?way=66701470
 w384964275,residential,108,no hint in OSM,https://www.openstreetmap.org/edit?way=384964275
@@ -142,109 +142,109 @@ w169536532,residential,107,no hint in OSM,https://www.openstreetmap.org/edit?way
 w1232843767,residential,106,2 building(s) within 30 m have addr:street='Раззакова улица',https://www.openstreetmap.org/edit?way=1232843767
 w169187408,residential,106,no hint in OSM,https://www.openstreetmap.org/edit?way=169187408
 w170744097,residential,106,no hint in OSM,https://www.openstreetmap.org/edit?way=170744097
-w169187389,residential,104,1 building(s) within 30 m have addr:street='Таныбекова улица',https://www.openstreetmap.org/edit?way=169187389
 w66705070,residential,104,no hint in OSM,https://www.openstreetmap.org/edit?way=66705070
+w169187389,residential,104,1 building(s) within 30 m have addr:street='Таныбекова улица',https://www.openstreetmap.org/edit?way=169187389
 w422925528,residential,103,no hint in OSM,https://www.openstreetmap.org/edit?way=422925528
-w66701587,residential,100,no hint in OSM,https://www.openstreetmap.org/edit?way=66701587
-w170896525,secondary,100,no hint in OSM,https://www.openstreetmap.org/edit?way=170896525
 w170916924,residential,100,no hint in OSM,https://www.openstreetmap.org/edit?way=170916924
+w170896525,secondary,100,no hint in OSM,https://www.openstreetmap.org/edit?way=170896525
+w66701587,residential,100,no hint in OSM,https://www.openstreetmap.org/edit?way=66701587
 w422412523,residential,99,continues straight from named road 'Муканбет уулу Улана улица'; 2 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=422412523
 w170338431,residential,98,2 building(s) within 30 m have addr:street='Молдоева Абдыкадыра улица',https://www.openstreetmap.org/edit?way=170338431
+w170901268,residential,97,no hint in OSM,https://www.openstreetmap.org/edit?way=170901268
 w1109230608,residential,97,no hint in OSM,https://www.openstreetmap.org/edit?way=1109230608
 w169187404,residential,97,no hint in OSM,https://www.openstreetmap.org/edit?way=169187404
-w170901268,residential,97,no hint in OSM,https://www.openstreetmap.org/edit?way=170901268
 w169439254,residential,96,no hint in OSM,https://www.openstreetmap.org/edit?way=169439254
-w169187357,residential,96,no hint in OSM,https://www.openstreetmap.org/edit?way=169187357
 w170896517,residential,96,no hint in OSM,https://www.openstreetmap.org/edit?way=170896517
+w169187357,residential,96,no hint in OSM,https://www.openstreetmap.org/edit?way=169187357
 w66705079,residential,94,no hint in OSM,https://www.openstreetmap.org/edit?way=66705079
-w169187336,residential,93,no hint in OSM,https://www.openstreetmap.org/edit?way=169187336
 w170338458,residential,93,no hint in OSM,https://www.openstreetmap.org/edit?way=170338458
 w1210899386,residential,93,no hint in OSM,https://www.openstreetmap.org/edit?way=1210899386
+w169187336,residential,93,no hint in OSM,https://www.openstreetmap.org/edit?way=169187336
 w384964625,residential,92,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=384964625
 w169187422,residential,92,1 building(s) within 30 m have addr:street='Шералиева улица',https://www.openstreetmap.org/edit?way=169187422
 w1210899384,residential,92,no hint in OSM,https://www.openstreetmap.org/edit?way=1210899384
 w169187378,residential,91,no hint in OSM,https://www.openstreetmap.org/edit?way=169187378
 w170906315,residential,90,no hint in OSM,https://www.openstreetmap.org/edit?way=170906315
 w169419802,residential,89,no hint in OSM,https://www.openstreetmap.org/edit?way=169419802
-w170744102,residential,87,no hint in OSM,https://www.openstreetmap.org/edit?way=170744102
-w169187350,residential,87,1 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187350
 w169187322,residential,87,no hint in OSM,https://www.openstreetmap.org/edit?way=169187322
-w169187326,residential,86,no hint in OSM,https://www.openstreetmap.org/edit?way=169187326
-w169187413,residential,86,2 building(s) within 30 m have addr:street='Шералиева улица',https://www.openstreetmap.org/edit?way=169187413
+w169187350,residential,87,1 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187350
+w170744102,residential,87,no hint in OSM,https://www.openstreetmap.org/edit?way=170744102
 w169413157,residential,86,continues straight from named road 'Кулумбаева улица',https://www.openstreetmap.org/edit?way=169413157
+w169187413,residential,86,2 building(s) within 30 m have addr:street='Шералиева улица',https://www.openstreetmap.org/edit?way=169187413
+w169187326,residential,86,no hint in OSM,https://www.openstreetmap.org/edit?way=169187326
 w170896564,residential,85,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=170896564
 w169421437,residential,85,no hint in OSM,https://www.openstreetmap.org/edit?way=169421437
-w1225852653,residential,85,no hint in OSM,https://www.openstreetmap.org/edit?way=1225852653
 w169187324,residential,85,no hint in OSM,https://www.openstreetmap.org/edit?way=169187324
-w170906164,residential,84,no hint in OSM,https://www.openstreetmap.org/edit?way=170906164
+w1225852653,residential,85,no hint in OSM,https://www.openstreetmap.org/edit?way=1225852653
 w169187409,residential,84,1 building(s) within 30 m have addr:street='Турдубаева Ж. улица',https://www.openstreetmap.org/edit?way=169187409
 w169187356,residential,84,no hint in OSM,https://www.openstreetmap.org/edit?way=169187356
 w169413127,residential,84,no hint in OSM,https://www.openstreetmap.org/edit?way=169413127
+w170906164,residential,84,no hint in OSM,https://www.openstreetmap.org/edit?way=170906164
 w169187346,residential,83,no hint in OSM,https://www.openstreetmap.org/edit?way=169187346
 w170338440,residential,82,no hint in OSM,https://www.openstreetmap.org/edit?way=170338440
-w169536543,residential,82,no hint in OSM,https://www.openstreetmap.org/edit?way=169536543
 w170338420,residential,82,no hint in OSM,https://www.openstreetmap.org/edit?way=170338420
+w169536543,residential,82,no hint in OSM,https://www.openstreetmap.org/edit?way=169536543
 w171748096,residential,82,no hint in OSM,https://www.openstreetmap.org/edit?way=171748096
 w170338461,residential,81,no hint in OSM,https://www.openstreetmap.org/edit?way=170338461
 w535235777,residential,80,no hint in OSM,https://www.openstreetmap.org/edit?way=535235777
 w169187392,residential,80,no hint in OSM,https://www.openstreetmap.org/edit?way=169187392
-w169187344,residential,79,no hint in OSM,https://www.openstreetmap.org/edit?way=169187344
 w169187364,residential,79,no hint in OSM,https://www.openstreetmap.org/edit?way=169187364
-w66705076,residential,78,continues straight from named road 'Сыдыкова улица',https://www.openstreetmap.org/edit?way=66705076
+w169187344,residential,79,no hint in OSM,https://www.openstreetmap.org/edit?way=169187344
 w169433303,residential,78,no hint in OSM,https://www.openstreetmap.org/edit?way=169433303
-w1118563724,residential,78,no hint in OSM,https://www.openstreetmap.org/edit?way=1118563724
 w169187377,residential,78,no hint in OSM,https://www.openstreetmap.org/edit?way=169187377
 w169187317,residential,78,no hint in OSM,https://www.openstreetmap.org/edit?way=169187317
+w1118563724,residential,78,no hint in OSM,https://www.openstreetmap.org/edit?way=1118563724
+w66705076,residential,78,continues straight from named road 'Сыдыкова улица',https://www.openstreetmap.org/edit?way=66705076
 w169525743,residential,77,no hint in OSM,https://www.openstreetmap.org/edit?way=169525743
-w169187331,residential,76,no hint in OSM,https://www.openstreetmap.org/edit?way=169187331
 w170338426,residential,76,no hint in OSM,https://www.openstreetmap.org/edit?way=170338426
-w169187396,residential,74,no hint in OSM,https://www.openstreetmap.org/edit?way=169187396
+w169187331,residential,76,no hint in OSM,https://www.openstreetmap.org/edit?way=169187331
 w169187341,residential,74,no hint in OSM,https://www.openstreetmap.org/edit?way=169187341
-w169187437,residential,73,no hint in OSM,https://www.openstreetmap.org/edit?way=169187437
+w169187396,residential,74,no hint in OSM,https://www.openstreetmap.org/edit?way=169187396
 w170906283,residential,73,no hint in OSM,https://www.openstreetmap.org/edit?way=170906283
+w169187437,residential,73,no hint in OSM,https://www.openstreetmap.org/edit?way=169187437
 w623421100,unclassified,72,no hint in OSM,https://www.openstreetmap.org/edit?way=623421100
 w169187376,residential,71,no hint in OSM,https://www.openstreetmap.org/edit?way=169187376
+w169187394,residential,70,no hint in OSM,https://www.openstreetmap.org/edit?way=169187394
 w169187373,residential,70,no hint in OSM,https://www.openstreetmap.org/edit?way=169187373
 w169187381,residential,70,no hint in OSM,https://www.openstreetmap.org/edit?way=169187381
-w169187394,residential,70,no hint in OSM,https://www.openstreetmap.org/edit?way=169187394
-w169187340,residential,69,no hint in OSM,https://www.openstreetmap.org/edit?way=169187340
 w66701520,tertiary_link,69,no hint in OSM,https://www.openstreetmap.org/edit?way=66701520
+w169187340,residential,69,no hint in OSM,https://www.openstreetmap.org/edit?way=169187340
 w169187383,residential,68,1 building(s) within 30 m have addr:street='Шералиева улица',https://www.openstreetmap.org/edit?way=169187383
-w169187405,residential,67,no hint in OSM,https://www.openstreetmap.org/edit?way=169187405
-w170338416,residential,67,continues straight from named road 'Абдыш-Ата улица',https://www.openstreetmap.org/edit?way=170338416
 w169187323,residential,67,1 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187323
+w170338416,residential,67,continues straight from named road 'Абдыш-Ата улица',https://www.openstreetmap.org/edit?way=170338416
+w169187405,residential,67,no hint in OSM,https://www.openstreetmap.org/edit?way=169187405
 w1210899388,residential,66,no hint in OSM,https://www.openstreetmap.org/edit?way=1210899388
-w169187330,residential,66,no hint in OSM,https://www.openstreetmap.org/edit?way=169187330
 w1138241864,residential,66,no hint in OSM,https://www.openstreetmap.org/edit?way=1138241864
+w169187330,residential,66,no hint in OSM,https://www.openstreetmap.org/edit?way=169187330
 w169187353,residential,65,2 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187353
 w1118563723,residential,65,no hint in OSM,https://www.openstreetmap.org/edit?way=1118563723
 w1210899387,residential,64,no hint in OSM,https://www.openstreetmap.org/edit?way=1210899387
 w169187393,residential,64,no hint in OSM,https://www.openstreetmap.org/edit?way=169187393
-w170896599,residential,63,no hint in OSM,https://www.openstreetmap.org/edit?way=170896599
-w169413195,residential,63,no hint in OSM,https://www.openstreetmap.org/edit?way=169413195
 w421948617,tertiary_link,63,no hint in OSM,https://www.openstreetmap.org/edit?way=421948617
 w169187388,residential,63,no hint in OSM,https://www.openstreetmap.org/edit?way=169187388
+w169413195,residential,63,no hint in OSM,https://www.openstreetmap.org/edit?way=169413195
+w170896599,residential,63,no hint in OSM,https://www.openstreetmap.org/edit?way=170896599
 w169187406,residential,62,no hint in OSM,https://www.openstreetmap.org/edit?way=169187406
 w1346356654,residential,61,no hint in OSM,https://www.openstreetmap.org/edit?way=1346356654
 w66701652,residential,61,no hint in OSM,https://www.openstreetmap.org/edit?way=66701652
 w169536388,residential,61,no hint in OSM,https://www.openstreetmap.org/edit?way=169536388
 w169413152,residential,60,no hint in OSM,https://www.openstreetmap.org/edit?way=169413152
 w170338448,residential,60,no hint in OSM,https://www.openstreetmap.org/edit?way=170338448
-w170338429,residential,59,no hint in OSM,https://www.openstreetmap.org/edit?way=170338429
-w169187379,residential,59,no hint in OSM,https://www.openstreetmap.org/edit?way=169187379
 w170896566,residential,59,no hint in OSM,https://www.openstreetmap.org/edit?way=170896566
 w169525645,residential,59,no hint in OSM,https://www.openstreetmap.org/edit?way=169525645
-w169187355,residential,58,5 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187355
-w410994587,residential,58,no hint in OSM,https://www.openstreetmap.org/edit?way=410994587
+w170338429,residential,59,no hint in OSM,https://www.openstreetmap.org/edit?way=170338429
+w169187379,residential,59,no hint in OSM,https://www.openstreetmap.org/edit?way=169187379
 w170733421,residential,58,no hint in OSM,https://www.openstreetmap.org/edit?way=170733421
-w170744049,residential,57,no hint in OSM,https://www.openstreetmap.org/edit?way=170744049
+w410994587,residential,58,no hint in OSM,https://www.openstreetmap.org/edit?way=410994587
+w169187355,residential,58,5 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187355
 w169187374,residential,57,2 building(s) within 30 m have addr:street='Сагынбая Орозбакова улица',https://www.openstreetmap.org/edit?way=169187374
+w170744049,residential,57,no hint in OSM,https://www.openstreetmap.org/edit?way=170744049
 w66701522,residential,56,no hint in OSM,https://www.openstreetmap.org/edit?way=66701522
+w170744161,residential,56,no hint in OSM,https://www.openstreetmap.org/edit?way=170744161
 w170916940,residential,56,no hint in OSM,https://www.openstreetmap.org/edit?way=170916940
 w575742595,residential,56,no hint in OSM,https://www.openstreetmap.org/edit?way=575742595
-w170744161,residential,56,no hint in OSM,https://www.openstreetmap.org/edit?way=170744161
-w170338423,residential,55,no hint in OSM,https://www.openstreetmap.org/edit?way=170338423
 w1138241866,residential,55,no hint in OSM,https://www.openstreetmap.org/edit?way=1138241866
+w170338423,residential,55,no hint in OSM,https://www.openstreetmap.org/edit?way=170338423
 w169419869,residential,54,no hint in OSM,https://www.openstreetmap.org/edit?way=169419869
 w169187338,residential,54,no hint in OSM,https://www.openstreetmap.org/edit?way=169187338
 w169187395,residential,53,1 building(s) within 30 m have addr:street='Ленин көчөсү',https://www.openstreetmap.org/edit?way=169187395
@@ -268,8 +268,8 @@ w1225852656,residential,29,no hint in OSM,https://www.openstreetmap.org/edit?way
 w575742590,residential,28,no hint in OSM,https://www.openstreetmap.org/edit?way=575742590
 w169187430,tertiary,27,continues straight from named road 'Омурзакова улица',https://www.openstreetmap.org/edit?way=169187430
 w1563606765,residential,26,1 building(s) within 30 m have addr:street='Турдубаева Ж. улица',https://www.openstreetmap.org/edit?way=1563606765
-w1118322414,residential,25,continues straight from named road 'Раимбекова улица',https://www.openstreetmap.org/edit?way=1118322414
 w169187372,residential,25,no hint in OSM,https://www.openstreetmap.org/edit?way=169187372
+w1118322414,residential,25,continues straight from named road 'Раимбекова улица',https://www.openstreetmap.org/edit?way=1118322414
 w415359126,residential,22,no hint in OSM,https://www.openstreetmap.org/edit?way=415359126
 w169187436,tertiary,22,no hint in OSM,https://www.openstreetmap.org/edit?way=169187436
 w575733681,primary,19,no hint in OSM,https://www.openstreetmap.org/edit?way=575733681
@@ -279,6 +279,6 @@ w575742591,residential,16,no hint in OSM,https://www.openstreetmap.org/edit?way=
 w575742592,tertiary,13,no hint in OSM,https://www.openstreetmap.org/edit?way=575742592
 w422214715,unclassified,13,no hint in OSM,https://www.openstreetmap.org/edit?way=422214715
 w66701675,residential,11,no hint in OSM,https://www.openstreetmap.org/edit?way=66701675
-w1105795630,residential,10,no hint in OSM,https://www.openstreetmap.org/edit?way=1105795630
 w415359127,residential,10,no hint in OSM,https://www.openstreetmap.org/edit?way=415359127
+w1105795630,residential,10,no hint in OSM,https://www.openstreetmap.org/edit?way=1105795630
 w575742594,residential,8,no hint in OSM,https://www.openstreetmap.org/edit?way=575742594
