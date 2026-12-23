@@ -1,7 +1,7 @@
 # Naryn City OSM audit
 
-- Data timestamp (Geofabrik replication): **2026-12-21T21:22:51Z**
-- Source file: https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261221.osm.pbf
+- Data timestamp (Geofabrik replication): **2026-12-22T21:21:12Z**
+- Source file: https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261222.osm.pbf
 - Area: OSM relation r15577641 (Нарын шаары, version 4, last edited 2025-02-25T17:17:55Z), bounds [75.874672, 41.411562, 76.075612, 41.438724]
 - Method: Counts objects whose geometry intersects the city polygon (ways crossing the boundary are counted and kept whole). Points must lie inside.
 - Everything below is OSM content plus automated checks. None of it is ground truth.
@@ -34,7 +34,7 @@ OSM ways are segments. A street is often several ways, so these are not street c
 
 | highway= | Segments | Named | Unnamed |
 |---|---|---|---|
-| residential | 477 | 221 | 256 |
+| residential | 476 | 220 | 256 |
 | service | 135 | 0 | 135 |
 | footway | 85 | 0 | 85 |
 | track | 39 | 0 | 39 |
@@ -42,10 +42,10 @@ OSM ways are segments. A street is often several ways, so these are not street c
 | primary | 18 | 13 | 5 |
 | unclassified | 11 | 4 | 7 |
 | trunk | 10 | 10 | 0 |
-| secondary | 5 | 3 | 2 |
+| secondary | 7 | 4 | 3 |
 | construction | 3 | 0 | 3 |
-| tertiary_link | 2 | 0 | 2 |
 | living_street | 2 | 0 | 2 |
+| tertiary_link | 1 | 0 | 1 |
 | path | 1 | 0 | 1 |
 
 ## Routing-relevant tags (presence only)
@@ -85,7 +85,7 @@ Graph: drivable = motor classes + service, edges between consecutive OSM node id
 
 ## Machine learning building candidates
 
-- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-22T03:33:04Z)
+- Source: Microsoft Global ML Building Footprints, https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz (CDLA Permissive 2.0, retrieved 2026-12-23T03:33:05Z)
 - ML footprints intersecting city: 11339
 - ML footprints touching no OSM building (candidates): 2102
 - OSM buildings in city touching no ML footprint: 5227
