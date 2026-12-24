@@ -1,6 +1,6 @@
 {
-  "data_timestamp": "2026-12-22T21:21:12Z",
-  "source": "https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261222.osm.pbf",
+  "data_timestamp": "2026-12-23T21:21:27Z",
+  "source": "https://download.geofabrik.de/asia/kyrgyzstan/kyrgyzstan-261223.osm.pbf",
   "boundary": {
     "relation": "r15577641",
     "version": 4,
@@ -190,7 +190,7 @@
   "ml_candidates": {
     "source": {
       "source_url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Kyrgyzstan/quadkey=121323322/part-00197-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
-      "retrieved_utc": "2026-12-23T03:33:05Z",
+      "retrieved_utc": "2026-12-24T03:32:42Z",
       "license": "CDLA-Permissive-2.0"
     },
     "ms_footprints_intersecting_city": 11339,
